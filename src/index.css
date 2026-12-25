@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ── */
+* { box-sizing: border-box; }
+
+html {
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Cairo', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ── Light Theme ── */
+:root {
+  /* Content area */
+  --bg-base:        #EEF2FF;
+  --bg-surface:     #FFFFFF;
+  --bg-elevated:    #F4F7FF;
+  --bg-input:       #FFFFFF;
+  --border:         rgba(10, 22, 60, 0.08);
+  --border-strong:  rgba(10, 22, 60, 0.16);
+  --text-primary:   #0A1628;
+  --text-secondary: #475569;
+  --text-tertiary:  #526179;
+  /* Text tones: readable (4.5:1+) on every surface of this theme */
+  --we-text:   #6B21A8;
+  --good-text: #03694C;
+  --bad-text:  #A51616;
+  --warn-text: #92500A;
+  --teal-text: #0B5D57;
+  /* Branch label colours, paired with the tinted cells of the schedule */
+  --br-01: #A30000; --br-02: #5B2585; --br-03: #1B6B26; --br-04: #0B5A0B;
+  --br-05: #7A0000; --br-06: #6B5B00; --br-07: #385402; --br-08: #003A75;
+  --br-n01: #0B5568; --br-n02: #064E3B; --br-n03: #9A3412; --br-n04: #5B21B6;
+  --br-n05: #1F2937; --br-n06: #854008;
+  --shadow-sm:  0 1px 3px  rgba(10,22,60,0.07), 0 1px 2px rgba(10,22,60,0.04);
+  --shadow-md:  0 4px 12px rgba(10,22,60,0.09), 0 2px 6px rgba(10,22,60,0.05);
+  --shadow-lg:  0 10px 30px rgba(10,22,60,0.11), 0 4px 12px rgba(10,22,60,0.06);
+}
+
+/* ── Dark Theme ── */
+.dark {
+  --bg-base:        #060C1A;
+  --bg-surface:     #0D1527;
+  --bg-elevated:    #152035;
+  --bg-input:       #1A2845;
+  --border:         rgba(255,255,255,0.08);
+  --border-strong:  rgba(255,255,255,0.15);
+  --text-primary:   #EEF2FF;
+  --text-secondary: #A9B6CA;
+  --text-tertiary:  #8A99B0;
+  --we-text:   #C99BFF;
+  --good-text: #6EE7A8;
+  --bad-text:  #FCA5A5;
+  --warn-text: #FBC54B;
+  --teal-text: #5EEAD4;
+  --br-01: #FF9999; --br-02: #D0A0FF; --br-03: #7BE583; --br-04: #6BE394;
+  --br-05: #FCA5A5; --br-06: #FDE047; --br-07: #BEF264; --br-08: #93C5FD;
+  --br-n01: #67E8F9; --br-n02: #6EE7B7; --br-n03: #FDBA74; --br-n04: #DDD6FE;
+  --br-n05: #D1D5DB; --br-n06: #FCD34D;
+  color-scheme: dark;
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.28), 0 1px 2px rgba(0,0,0,0.18);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.38), 0 2px 6px rgba(0,0,0,0.24);
+  --shadow-lg:  0 10px 30px rgba(0,0,0,0.48), 0 4px 12px rgba(0,0,0,0.30);
+}
+
+/* ── Sidebar (always dark, independent of theme) ── */
+:root {
+  --sb-bg:           #070F20;
+  --sb-surface:      #0C1832;
+  --sb-border:       rgba(255,255,255,0.07);
+  --sb-text:         rgba(255,255,255,0.50);
+  --sb-text-hover:   rgba(255,255,255,0.80);
+  --sb-text-active:  #FFFFFF;
+  --sb-active-bg:    rgba(107, 33, 168, 0.20);
+  --sb-active-color: #C084FC;
+  --sb-section:      rgba(255,255,255,0.25);
+}
+
+/* ── WE Brand ── */
+:root {
+  --we: #6B21A8;
+  --we-dark: #4C1D95;
+  --we-muted: rgba(107,33,168,0.12);
+  --we-border: rgba(107,33,168,0.28);
+}
+
+/* ── Utility classes ── */
+.bg-base      { background-color: var(--bg-base); }
+.bg-surface   { background-color: var(--bg-surface); }
+.bg-elevated  { background-color: var(--bg-elevated); }
+.bg-input     { background-color: var(--bg-input); }
+
+.text-primary   { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary  { color: var(--text-tertiary); }
+
+.border-theme        { border-color: var(--border); }
+.border-theme-strong { border-color: var(--border-strong); }
+
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+
+/* ── Card ── */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── KPI Card ── */
+.kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem 1.5rem;
+  border-right-width: 4px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.kpi-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* ── Input ── */
+/* In the components layer, so utilities such as pr-8 or w-36 can adjust it */
+@layer components {
+.we-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.875rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.we-input:focus {
+  border-color: var(--we);
+  box-shadow: 0 0 0 3px var(--we-muted);
+}
+.we-input::placeholder { color: var(--text-tertiary); }
+}
+
+/* ── Table ── */
+.we-table th {
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.we-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+.we-table tr:hover td { background-color: var(--bg-elevated); }
+.we-table tr:last-child td { border-bottom: none; }
+
+/* ── Form section ── */
+.we-form-section {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  padding: 1.5rem;
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 5px;
+}
+
+/* ── Numeric font ── */
+.num { font-variant-numeric: tabular-nums; }
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.3s ease forwards; }
+
+@keyframes countIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.count-in { animation: countIn 0.4s ease forwards; }
+
+/* ── Table scroll wrapper ── */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ── Mobile improvements ── */
+
+/* Prevent tap highlight flicker on touch devices */
+button, a { -webkit-tap-highlight-color: transparent; }
+
+/* Bottom nav safe area (iOS notch support) */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* Better touch targets on mobile — min 44px height */
+@media (max-width: 768px) {
+  .we-input {
+    font-size: 16px;     /* prevents iOS zoom on focus */
+    min-height: 44px;
+  }
+
+  /* Stack KPI cards in 2 cols on mobile (override any grid-cols-1) */
+  .mobile-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+
+  /* Full-width form sections on mobile */
+  .we-form-section {
+    padding: 1rem;
+    border-radius: 0.75rem;
+  }
+
+  .card {
+    border-radius: 0.75rem;
+  }
+
+  /* Make table cells slightly more compact on mobile */
+  .we-table td, .we-table th {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  /* Prevent horizontal overflow on page */
+  body { overflow-x: hidden; }
+}
+
+/* ── Smooth page transitions ── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: slideUp 0.22s ease forwards;
+}
+
+/* ── Keyboard focus ── */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--we-text);
+  outline-offset: 2px;
+}
+
+/* ── Touch: comfortable targets for icon buttons ── */
+@media (pointer: coarse), (max-width: 768px) {
+  main button[aria-label], main button[title], [role=dialog] button[aria-label] {
+    min-width: 40px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Phones: 16px fields, or iOS zooms the page on focus ── */
+@media (max-width: 768px) {
+  .we-input { font-size: 16px !important; min-height: 44px; }
+}
